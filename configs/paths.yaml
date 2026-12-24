@@ -1,0 +1,36 @@
+# ShiftForge AI - centralized project paths
+# All paths below are relative to the project root.
+# The configuration loader (a later task) will define and enforce this resolution rule.
+
+project_root: "."
+
+data:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  splits: "data/splits"
+  metadata: "data/metadata"
+  synthetic: "data/synthetic"
+
+experiments:
+  root: "experiments"
+  logs: "experiments/logs"
+
+checkpoints: "checkpoints"
+
+results:
+  root: "results"
+  metrics: "results/metrics"
+  predictions: "results/predictions"
+  embeddings: "results/embeddings"
+  synthetic_quality: "results/synthetic_quality"
+  statistical_analysis: "results/statistical_analysis"
+
+reports:
+  root: "reports"
+  dataset_audits: "reports/dataset_audits"
+  experiment_reports: "reports/experiment_reports"
+  figures: "reports/figures"
+  tables: "reports/tables"
+
+artifacts: "artifacts"

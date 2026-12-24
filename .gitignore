@@ -1,0 +1,70 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and notebooks
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Secrets and local-only files
+.env
+.env.*
+!.env.example
+.local/
+*.pem
+*.key
+
+# Data: never publish datasets or generated metadata
+data/
+
+# Model checkpoints and weights
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Generated experiment outputs and logs
+outputs/
+results/
+experiments/
+logs/
+mlruns/
+*.log
+*.jsonl
+
+# Generated artifacts and reports
+artifacts/
+reports/
+
+# Research working material not approved for this release
+research/
+notebooks/
+CURRENT_WORK/
+
+# Internal continuity and temporary patch files
+DYNAMIC_CONTINUATION_PROMPT.txt
+LEARNING_PROGRESS.md
+MASTER_PROJECT_CONTEXT.md
+PROJECT_DECISIONS.md
+RESEARCH_PAPER_LIBRARY.md
+SHIFTFORGE_AI_HANDOFF.md
+SHIFTFORGE_AI_CONTINUITY_HANDOFF.md
+README_*.md
+README_*.txt
+apply_task_05_3_patch.py
+repair_task_*.py
+
+# Temporary public release workspace
+public_release/

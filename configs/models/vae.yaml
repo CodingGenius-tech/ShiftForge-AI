@@ -1,0 +1,60 @@
+
+# ShiftForge AI — Convolutional VAE configuration
+# Phase 3, Task 03.1
+# Initial architecture configuration; training is not enabled here.
+
+model:
+  name: convolutional_vae
+  type: unconditional
+
+  input_channels: 3
+  image_size: 224
+  latent_dim: 128
+
+  encoder:
+    channels: [32, 64, 96, 128, 128]
+    downsampling_stages: 5
+    activation: leaky_relu
+    negative_slope: 0.2
+    normalization: batch_norm
+
+  decoder:
+    channels: [128, 128, 96, 64, 32, 3]
+    upsampling_stages: 5
+    activation: relu
+    normalization: batch_norm
+    output_activation: sigmoid
+
+latent:
+  distribution: diagonal_gaussian
+  prior: standard_normal
+  parameterization:
+    mean: mu
+    log_variance: logvar
+  reparameterization: true
+
+loss:
+  name: beta_vae
+  reconstruction:
+    type: mse
+    reduction: sum_per_sample_then_batch_mean
+  kl_divergence:
+    type: gaussian_kl
+    reduction: sum_per_sample_then_batch_mean
+  beta: 1.0
+
+data:
+  dataset: PACS
+  image_range: [0.0, 1.0]
+  color_channels: RGB
+  classifier_normalization_shared: false
+
+compute:
+  device: cuda
+  allow_cpu_fallback: false
+  precision: float32
+
+conditioning:
+  enabled: false
+  future_extension: class_conditional
+  num_classes: 7

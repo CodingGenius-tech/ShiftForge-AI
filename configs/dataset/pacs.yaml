@@ -1,0 +1,60 @@
+# ShiftForge AI - PACS dataset configuration
+# PACS is the primary development benchmark.
+# Paths are relative to the project root, not to this YAML file.
+
+dataset:
+  id: "PACS"
+  role: "primary_development_benchmark"
+
+  root: "data/raw/PACS/pacs"
+  image_root: "data/raw/PACS/pacs/images"
+  official_split_directory: "data/raw/PACS/pacs/splits"
+
+  domains:
+    - "art_painting"
+    - "cartoon"
+    - "photo"
+    - "sketch"
+
+  classes:
+    - "dog"
+    - "elephant"
+    - "giraffe"
+    - "guitar"
+    - "horse"
+    - "house"
+    - "person"
+
+  image:
+    expected_width: 227
+    expected_height: 227
+    channels: 3
+    accepted_extensions:
+      - ".jpg"
+      - ".jpeg"
+      - ".png"
+
+  metadata:
+    dataset_manifest: "data/metadata/pacs_dataset_manifest.csv"
+    split_manifest: "data/metadata/pacs_split_manifest.csv"
+    dataset_summary: "data/metadata/pacs_dataset_summary.json"
+    split_summary: "data/metadata/pacs_split_summary.json"
+
+  split_policy:
+    source: "official_split_files"
+    validation_reference: "crossval"
+    held_out_evaluation_reference: "test"
+    preserve_official_split_files: true
+    prohibit_held_out_test_information_from:
+      - "training"
+      - "candidate_selection"
+      - "hyperparameter_tuning"
+      - "feedback_decisions"
+
+    # Important PACS audit finding:
+    # For each domain, the supplied test file represents the full domain
+    # inventory (train union crossval), not a separate independent test subset.
+    # In leave-one-domain-out evaluation, use permitted source-domain
+    # train/crossval membership and the complete held-out target-domain test
+    # inventory according to the documented benchmark protocol.
+    test_file_semantics: "full_domain_inventory_equals_train_union_crossval"

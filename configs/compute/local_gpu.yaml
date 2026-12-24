@@ -1,0 +1,37 @@
+# ShiftForge AI - verified local development environment
+# These values describe the environment verified for this project.
+# They are environment facts, not experiment hyperparameters.
+
+environment:
+  operating_system: "Windows 11"
+  python:
+    version: "3.11.9"
+    architecture: "64-bit"
+    distribution: "standalone"
+    environment_path: ".venv"
+
+  deep_learning:
+    framework: "PyTorch"
+    torch_version: "2.6.0+cu124"
+    torchvision_version: "0.21.0+cu124"
+    cuda_build: "12.4"
+    cuda_available_at_last_verification: true
+
+hardware:
+  cpu: "Intel Core i7"
+  system_ram_gb: 16
+
+  gpu:
+    name: "NVIDIA GeForce RTX 4050 Laptop GPU"
+    vram_gb: 6
+    preferred_device: "cuda"
+
+execution:
+  # Training-specific values (batch size, workers, precision, etc.)
+  # will be set in experiment/model configs after benchmarked validation.
+  device_policy: "cuda_required"
+  cpu_fallback_allowed: false
+  mixed_precision: "disabled_until_numerical_stability_is_validated"
+  batch_size: null
+  num_workers: null
+  gradient_accumulation_steps: null
